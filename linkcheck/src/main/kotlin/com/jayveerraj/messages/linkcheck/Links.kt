@@ -57,8 +57,26 @@ object LinkFinder {
         }
         // An e-mail address: "name@bank.co.in" is not a link.
         if (match.range.last + 1 < body.length && body[match.range.last + 1] == '@' && text.length == match.value.length) return@mapNotNull null
+        if (!looksLikeAddress(text)) return@mapNotNull null
         parse(text, match.range.first)
     }.toList()
+
+    /** Endings that are also everyday words, so "pending.Do it" or "my SBI.It will" aren't links. */
+    private val wordTlds = setOf("it", "is", "do", "to", "at", "no", "us", "my", "am", "be", "so", "go", "id", "re", "la", "sh", "one", "pro", "fun", "win")
+
+    /**
+     * An address written without `http://` or `www.` only counts with a lower-case ending (people
+     * joining sentences write "done.Thanks"), and one ending in a common word also needs a path.
+     */
+    private fun looksLikeAddress(text: String): Boolean {
+        val lower = text.lowercase(Locale.ROOT)
+        if (lower.contains("://") || lower.startsWith("www.") || text.first().isDigit() && Domains.isIpAddress(text.substringBefore('/').substringBefore(':'))) return true
+        val host = text.substringBefore('/').substringBefore(':')
+        val tld = host.substringAfterLast('.')
+        if (tld != tld.lowercase(Locale.ROOT)) return false
+        val hasPath = text.length > host.length + 1 && text.contains('/')
+        return hasPath || tld !in wordTlds
+    }
 
     /** Splits [text] into a [WebLink]; null when it has no usable host. */
     fun parse(text: String, start: Int = 0): WebLink? {

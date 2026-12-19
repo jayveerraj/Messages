@@ -530,7 +530,11 @@ private fun Composer(activity: MainActivity, threadId: Long, addresses: List<Str
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var text by rememberSaveable(threadId) { mutableStateOf(route.draft ?: app.threads.draft(threadId)) }
-    val attachments = remember(threadId) { mutableStateListOf<android.net.Uri>().apply { addAll(route.attachments) } }
+    val model = activity.viewModel
+    LaunchedEffect(threadId) {
+        if (route.attachments.isNotEmpty() && model.attachments[threadId] == null) model.attachments[threadId] = route.attachments
+    }
+    val attachments = model.attachments[threadId].orEmpty()
     var subId by rememberSaveable(threadId) {
         mutableIntStateOf(lastSubId.takeIf { id -> sims.any { it.subId == id } } ?: Sims.defaultSmsSubId())
     }
@@ -544,7 +548,7 @@ private fun Composer(activity: MainActivity, threadId: Long, addresses: List<Str
         val files = attachments.toList()
         if (body.isEmpty() && files.isEmpty()) return
         text = ""
-        attachments.clear()
+        model.attachments[threadId] = emptyList()
         app.threads.setDraft(threadId, "")
         scope.launch(Dispatchers.IO) {
             if (time != null) app.scheduler.add(threadId, addresses, body, subId, time)
@@ -559,7 +563,7 @@ private fun Composer(activity: MainActivity, threadId: Long, addresses: List<Str
                     attachments.forEach { uri ->
                         InputChip(
                             selected = false,
-                            onClick = { attachments.remove(uri) },
+                            onClick = { model.attachments[threadId] = attachments - uri },
                             label = { Text(uri.lastPathSegment ?: "", maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 120.dp)) },
                             avatar = { Icon(AppIcons.Image, null, Modifier.size(18.dp)) },
                             trailingIcon = { Icon(Icons.Filled.Close, stringResource(R.string.remove), Modifier.size(16.dp)) },
@@ -573,11 +577,11 @@ private fun Composer(activity: MainActivity, threadId: Long, addresses: List<Str
                     DropdownMenu(expanded = attachMenu, onDismissRequest = { attachMenu = false }) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.attach_media)) }, leadingIcon = { Icon(AppIcons.Image, null) }, onClick = {
                             attachMenu = false
-                            activity.pickMedia { attachments.addAll(it) }
+                            activity.pickMedia(threadId)
                         })
                         DropdownMenuItem(text = { Text(stringResource(R.string.attach_file)) }, leadingIcon = { Icon(AppIcons.AttachFile, null) }, onClick = {
                             attachMenu = false
-                            activity.pickFile { attachments.addAll(it) }
+                            activity.pickFile(threadId)
                         })
                     }
                 }

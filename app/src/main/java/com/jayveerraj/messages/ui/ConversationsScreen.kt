@@ -68,6 +68,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.lifecycleScope
 import com.jayveerraj.messages.R
 import com.jayveerraj.messages.app
 import com.jayveerraj.messages.data.Category
@@ -427,7 +428,8 @@ private fun ConversationActions(activity: MainActivity, row: ConversationRow, on
 
 @Composable
 fun BlockDialog(activity: MainActivity, address: String, name: String, onDone: () -> Unit) {
-    val scope = rememberCoroutineScope()
+    // The activity's scope: the dialog (and its own scope) is gone before blocking finishes.
+    val scope = activity.lifecycleScope
     AlertDialog(
         onDismissRequest = onDone,
         icon = { Icon(AppIcons.Block, null) },
@@ -438,6 +440,7 @@ fun BlockDialog(activity: MainActivity, address: String, name: String, onDone: (
                 scope.launch {
                     val ok = withContext(Dispatchers.IO) { Actions.block(activity, address) }
                     activity.toast(activity.getString(if (ok) R.string.blocked_done else R.string.block_failed))
+                    activity.app.store.changed()
                 }
                 onDone()
             }) { Text(stringResource(R.string.block)) }

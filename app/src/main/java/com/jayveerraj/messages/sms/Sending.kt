@@ -11,6 +11,8 @@ fun MessagesApp.sendText(addresses: List<String>, text: String, subId: Int, atta
     val ok = if (asMms) {
         mmsSender.send(addresses, text, subId, attachments)
     } else {
+        // Separate SMS land in each person's own conversation; the group's keeps one copy to show.
+        if (addresses.size > 1) store.insertGroupCopy(addresses, text, subId)
         addresses.map { smsSender.send(it, text, subId) }.all { it }
     }
     store.changed()

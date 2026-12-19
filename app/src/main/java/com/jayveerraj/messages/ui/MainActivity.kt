@@ -20,6 +20,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -56,7 +57,7 @@ sealed interface Route {
 
 class MainActivity : ComponentActivity() {
     val viewModel: MainViewModel by viewModels()
-    private val stack = mutableStateListOf<Route>(Route.Conversations)
+    private val stack get() = viewModel.stack
     private var setup by mutableStateOf(Setup())
 
     private val roleRequest = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -83,12 +84,11 @@ class MainActivity : ComponentActivity() {
             toast(if (count >= 0) getString(R.string.restore_done, count) else getString(R.string.restore_failed))
         }
     }
-    private var onPicked: ((List<Uri>) -> Unit)? = null
     private val mediaRequest = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris ->
-        if (uris.isNotEmpty()) onPicked?.invoke(uris)
+        if (uris.isNotEmpty()) viewModel.addAttachments(viewModel.pickingFor, uris)
     }
     private val fileRequest = registerForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris ->
-        if (uris.isNotEmpty()) onPicked?.invoke(uris)
+        if (uris.isNotEmpty()) viewModel.addAttachments(viewModel.pickingFor, uris)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -102,6 +102,8 @@ class MainActivity : ComponentActivity() {
             MessagesTheme(largeText = settings.largeText) {
                 val route = stack.last()
                 BackHandler(enabled = stack.size > 1) { back() }
+                // Each screen gets fresh state: thread B must never show thread A's messages or send to its people.
+                key(route) {
                 when (route) {
                     Route.Conversations -> ConversationsScreen(this, viewModel, setup, archived = false)
                     Route.Archived -> ConversationsScreen(this, viewModel, setup, archived = true)
@@ -112,6 +114,7 @@ class MainActivity : ComponentActivity() {
                     Route.Blocked -> HeldScreen(this, blocked = true)
                     Route.TrustedSites -> WordListScreen(this, sites = true)
                     Route.BlockedWords -> WordListScreen(this, sites = false)
+                }
                 }
             }
         }
@@ -227,13 +230,13 @@ class MainActivity : ComponentActivity() {
         importRequest.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
     }
 
-    fun pickMedia(done: (List<Uri>) -> Unit) {
-        onPicked = done
+    fun pickMedia(threadId: Long) {
+        viewModel.pickingFor = threadId
         mediaRequest.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
     }
 
-    fun pickFile(done: (List<Uri>) -> Unit) {
-        onPicked = done
+    fun pickFile(threadId: Long) {
+        viewModel.pickingFor = threadId
         fileRequest.launch("*/*")
     }
 

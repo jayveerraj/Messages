@@ -279,6 +279,21 @@ class MessageStore(context: Context) {
         return runCatching { resolver.insert(Sms.CONTENT_URI, values) }.getOrNull()
     }
 
+    /** A sent copy of a message to several people sent as separate SMS, for the group's conversation. */
+    fun insertGroupCopy(addresses: List<String>, body: String, subId: Int): Uri? {
+        val values = ContentValues().apply {
+            put(Sms.ADDRESS, addresses.joinToString(", "))
+            put(Sms.BODY, body)
+            put(Sms.DATE, System.currentTimeMillis())
+            put(Sms.READ, 1)
+            put(Sms.SEEN, 1)
+            put(Sms.TYPE, Sms.MESSAGE_TYPE_SENT)
+            if (subId >= 0) put(Sms.SUBSCRIPTION_ID, subId)
+            put(Sms.THREAD_ID, threadId(addresses))
+        }
+        return runCatching { resolver.insert(Sms.CONTENT_URI, values) }.getOrNull()
+    }
+
     /** Restores a message from the recycle bin or the blocked list into the store. */
     fun restore(held: HeldMessage): Uri? {
         val values = ContentValues().apply {

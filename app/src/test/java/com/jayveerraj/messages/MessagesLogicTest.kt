@@ -94,6 +94,15 @@ class PduTest {
     }
 
     @Test
+    fun longSubjectsSurvive() {
+        val subject = "दिवाली की शुभकामनाएं, पूरे परिवार को"
+        val parts = listOf(PduPart("text/plain", "hi".toByteArray(), "text.txt", "text", "text.txt", MmsPdu.CHARSET_UTF8))
+        val bytes = PduWriter.sendReq("T2", listOf("+919876543210"), subject, parts)
+        bytes[1] = MmsPdu.TYPE_RETRIEVE_CONF.toByte()
+        assertEquals(subject, (PduParser(bytes).parse() as Pdu.RetrieveConf).subject)
+    }
+
+    @Test
     fun notifyResponse() {
         val bytes = PduWriter.notifyResp("T9")
         assertEquals(0x80 or 0x0C, bytes[0].toInt() and 0xFF)

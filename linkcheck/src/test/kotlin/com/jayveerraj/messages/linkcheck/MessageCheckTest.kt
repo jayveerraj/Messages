@@ -128,6 +128,20 @@ class MessageCheckTest {
         assertEquals(Risk.NONE, check("+919000000005", "Your OTP is 482913. Do not share it with anyone.").risk)
         assertEquals(Risk.NONE, check("+919000000006", "Congratulations on the new job!", contact = true).risk)
         assertEquals(Risk.NONE, check("JD-JIOSVN-S", "Listen now https://www.jiosaavn.com/song").risk)
+        // Sentences joined without a space aren't links.
+        assertEquals(Risk.NONE, check("+919000000010", "Paid from my SBI.It will reflect tomorrow", contact = true).risk)
+        assertEquals(Risk.NONE, check("+919000000011", "Thanks.Is it ok? KYC form pending.Do it now", contact = true).risk)
+        // Everyday words that look like scam wording.
+        assertEquals(Risk.NONE, check("+919000000012", "Meet me at the food court first, police verification done", contact = true).risk)
+        assertEquals(Risk.NONE, check("+919000000013", "Use the gate PIN 4321 to get in", contact = true).risk)
+    }
+
+    @Test
+    fun pagesOnFreeGoogleHostingAreNotOfficial() {
+        val result = check("+919000000014", "Update KYC https://sites.google.com/view/sbi-kyc")
+        assertEquals(Risk.DANGER, result.risk)
+        assertNull(result.links.single().official)
+        assertTrue(result.findings.any { it.reason == Reason.FREE_HOSTING })
     }
 
     @Test

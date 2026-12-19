@@ -83,13 +83,13 @@ object ScamText {
         ),
         ScamTheme.AUTHORITY to words(
             """\bdigital(?:ly)?\s+arrest""",
-            """\b(?:cbi|police|customs|narcotics|ncb|trai|cyber ?cell|cyber ?crime|ed officer|enforcement directorate|court|dot)\b[^\n]{0,60}\b(?:case|arrest\w*|warrant|fir|legal action|illegal|money laundering|suspend\w*)""",
+            """\b(?:cbi|police|customs|narcotics|ncb|trai|cyber ?cell|cyber ?crime|ed officer|enforcement directorate)\b[^\n]{0,60}\b(?:case (?:registered|filed|against)|arrest\w*|warrant|fir|legal action|illegal|money laundering|suspend\w*)\b""",
             """\b(?:mobile|sim|number)\b[^.!\n]{0,30}\b(?:will be )?(?:blocked|disconnected|suspended)\b[^.!\n]{0,30}\b(?:2|two)\s*hours""",
             "डिजिटल\\s*अरेस्ट",
         ),
         ScamTheme.PAY_TO_RECEIVE to words(
-            """(?<!never |not |n't |dont )\b(?:enter|type|use)\b[^.!\n]{0,20}\b(?:upi\s*)?pin\b[^.!\n]{0,30}\b(?:receive|get|claim|credit|accept)""",
-            """\bscan\b[^.!\n]{0,20}\bqr\b[^.!\n]{0,30}\b(?:receive|get|claim|credit)""",
+            """(?<!never |not |n't |dont )\b(?:enter|type|use)\b[^.!\n]{0,20}\b(?:upi\s*)?pin\b[^.!\n]{0,30}\b(?:(?:receive|claim|credit|accept)\w*\b|get\b[^.!\n]{0,15}(?:money|payment|amount|rs\b|₹|refund|cashback))""",
+            """\bscan\b[^.!\n]{0,20}\bqr\b[^.!\n]{0,30}\b(?:receive|claim|credit)\w*\b""",
             """\bapprove\b[^.!\n]{0,30}\b(?:request|collect)\b[^.!\n]{0,30}\b(?:receive|get|refund|credit)""",
         ),
         ScamTheme.OTP_REQUEST to words(

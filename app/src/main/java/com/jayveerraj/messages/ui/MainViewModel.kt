@@ -2,6 +2,8 @@ package com.jayveerraj.messages.ui
 
 import android.app.Application
 import android.net.Uri
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.jayveerraj.messages.MessagesApp
@@ -54,6 +56,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val searchResults: StateFlow<List<SearchResult>> = _search.asStateFlow()
 
     private val reload = MutableStateFlow(0)
+
+    /** The screens, kept here so turning the phone or switching to dark mode keeps them. */
+    val stack = mutableStateListOf<Route>(Route.Conversations)
+
+    /** Pictures and files waiting to be sent, by conversation. */
+    val attachments = mutableStateMapOf<Long, List<Uri>>()
+
+    /** The conversation the picture or file picker was opened for. */
+    var pickingFor = -1L
+
+    fun addAttachments(threadId: Long, uris: List<Uri>) {
+        attachments[threadId] = attachments[threadId].orEmpty() + uris
+    }
 
     init {
         viewModelScope.launch {

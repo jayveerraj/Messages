@@ -321,7 +321,8 @@ class PduParser(private val bytes: ByteArray) {
 
     private fun readEncodedString(): String {
         val b = peek()
-        if (b > 30) return readText()
+        // 0-30 is a length and 31 announces a longer one; text starts at 32.
+        if (b >= 32) return readText()
         val length = readValueLength()
         val end = pos + length
         val charset = readIntegerValue().toInt()

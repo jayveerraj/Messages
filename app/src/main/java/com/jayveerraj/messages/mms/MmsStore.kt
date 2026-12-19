@@ -120,7 +120,8 @@ class MmsStore(private val context: Context) {
     private fun addParts(messageUri: Uri, parts: List<PduPart>) {
         val partUri = Uri.parse("$messageUri/part")
         parts.forEachIndexed { index, part ->
-            val textual = part.contentType.startsWith("text/") || part.contentType == "application/smil"
+            // The store keeps only these inline; any other type (vCard...) goes in a file written below.
+            val textual = part.contentType == "text/plain" || part.contentType == "application/smil"
             val values = ContentValues().apply {
                 put("ct", part.contentType)
                 put("seq", if (part.contentType == "application/smil") -1 else index)

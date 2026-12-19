@@ -33,7 +33,7 @@ object Brands {
         Brand("IDFC First Bank", listOf("idfc", "idfcfirst"), listOf("idfcfirstbank.com", "idfcfirst.bank.in")),
         Brand("Paytm", listOf("paytm"), listOf("paytm.com", "paytm.in", "paytm.me", "paytmbank.com", "paytmmoney.com", "paytmmall.com")),
         Brand("PhonePe", listOf("phonepe"), listOf("phonepe.com")),
-        Brand("Google Pay", listOf("gpay", "googlepay"), listOf("google.com", "g.co", "google.co.in"), listOf("gpay", "google pay")),
+        Brand("Google Pay", listOf("gpay", "googlepay"), listOf("pay.google.com", "gpay.app.goo.gl"), listOf("gpay", "google pay")),
         Brand("BHIM UPI", listOf("npci", "bhimupi"), listOf("npci.org.in", "bhimupi.org.in"), listOf("bhim", "npci")),
         Brand("Amazon", listOf("amazon", "amzn"), listOf("amazon.in", "amazon.com", "amazon.co.uk", "amzn.to", "amzn.in", "amzn.eu", "amazonpay.in", "primevideo.com", "media-amazon.com")),
         Brand("Flipkart", listOf("flipkart", "fkrt"), listOf("flipkart.com", "fkrt.it", "fkrt.cc", "fkrt.co", "flipkartwholesale.com", "ekartlogistics.com")),

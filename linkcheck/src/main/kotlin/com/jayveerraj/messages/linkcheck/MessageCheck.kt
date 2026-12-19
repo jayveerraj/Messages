@@ -135,7 +135,7 @@ object MessageCheck {
         "github.io", "netlify.app", "vercel.app", "web.app", "firebaseapp.com", "pages.dev", "workers.dev",
         "blogspot.com", "wixsite.com", "weebly.com", "glitch.me", "herokuapp.com", "000webhostapp.com",
         "ngrok.io", "ngrok-free.app", "trycloudflare.com", "duckdns.org", "onrender.com", "repl.co",
-        "sites.google.com", "forms.gle", "r2.dev", "framer.website", "godaddysites.com", "wordpress.com",
+        "sites.google.com", "docs.google.com", "forms.gle", "r2.dev", "framer.website", "godaddysites.com", "wordpress.com",
     )
 
     private val appFile = Regex("""\.(?:apk|xapk|apks|apkm)$""", RegexOption.IGNORE_CASE)
@@ -244,10 +244,11 @@ object MessageCheck {
             if (tld in Domains.riskyTlds) findings += Finding(Reason.RISKY_ENDING, ".$tld")
             val name = host.removeSuffix(".$tld").lowercase(Locale.ROOT)
             baitWords.firstOrNull { name.contains(it) }?.let { findings += Finding(Reason.BAIT_WORDS, it) }
-            if (freeHosting.any { Domains.matches(host, it) }) findings += Finding(Reason.FREE_HOSTING, freeHosting.first { Domains.matches(host, it) })
         }
+        // A free hosting service is never a brand's own page, even under a brand's domain (sites.google.com).
+        freeHosting.firstOrNull { Domains.matches(host, it) }?.let { findings += Finding(Reason.FREE_HOSTING, it) }
         val risk = findings.maxOfOrNull { it.risk } ?: Risk.NONE
-        return LinkCheck(link, risk, findings.sortedByDescending { it.risk }, official)
+        return LinkCheck(link, risk, findings.sortedByDescending { it.risk }, official.takeIf { findings.isEmpty() })
     }
 
     private fun isTrusted(host: String, trusted: Set<String>) = trusted.any { Domains.matches(host, it) }

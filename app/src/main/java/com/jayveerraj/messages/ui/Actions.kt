@@ -15,6 +15,8 @@ import com.jayveerraj.messages.data.SystemBlocking
 import com.jayveerraj.messages.mms.MmsFiles
 import com.jayveerraj.messages.notify.Notifications
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Things done from the conversation list and a conversation alike. Blocking: call off the main thread. */
 object Actions {
@@ -82,8 +84,15 @@ object Actions {
         FileProvider.getUriForFile(context, MmsFiles.authority(context), file)
     }.getOrNull()
 
+    /** Copies the part (which may be a large video) off the main thread, then opens it. */
     fun viewPart(context: Context, part: MmsPart) {
-        val uri = shareableUri(context, part) ?: return
+        context.app.io {
+            val uri = shareableUri(context, part) ?: return@io
+            withContext(Dispatchers.Main) { view(context, part, uri) }
+        }
+    }
+
+    private fun view(context: Context, part: MmsPart, uri: Uri) {
         runCatching {
             context.startActivity(
                 Intent(Intent.ACTION_VIEW).setDataAndType(uri, part.contentType)
