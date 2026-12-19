@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Messages</string>
+
+    <!-- General -->
+    <string name="back">Back</string>
+    <string name="more">More</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="clear">Clear</string>
+    <string name="add">Add</string>
+    <string name="remove">Remove</string>
+    <string name="delete">Delete</string>
+    <string name="retry">Retry</string>
+    <string name="next">Next</string>
+    <string name="search">Search</string>
+    <string name="settings">Settings</string>
+    <string name="share">Share</string>
+    <string name="forward">Forward</string>
+    <string name="details">Details</string>
+    <string name="call">Call</string>
+    <string name="copied">Copied</string>
+    <string name="code">Code</string>
+    <string name="link">Link</string>
+    <string name="message">Message</string>
+    <string name="you">You</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+
+    <!-- Conversation list -->
+    <string name="start_chat">Start chat</string>
+    <string name="search_hint">Search conversations and messages</string>
+    <string name="search_messages">Messages</string>
+    <string name="filter_all">All</string>
+    <string name="filter_personal">Personal</string>
+    <string name="filter_business">Banks &amp; services</string>
+    <string name="filter_promotions">Offers</string>
+    <string name="archived">Archived</string>
+    <string name="archived_info">Conversations you put away; a new message brings one back</string>
+    <string name="recycle_bin">Recycle bin</string>
+    <string name="blocked_messages">Blocked messages</string>
+    <string name="pinned">Pinned</string>
+    <string name="muted">Muted</string>
+    <string name="no_text">(no text)</string>
+    <string name="pin">Pin</string>
+    <string name="unpin">Unpin</string>
+    <string name="archive">Archive</string>
+    <string name="unarchive">Unarchive</string>
+    <string name="mark_read">Mark as read</string>
+    <string name="mark_unread">Mark as unread</string>
+    <string name="mute">Mute notifications</string>
+    <string name="unmute">Unmute notifications</string>
+    <string name="block">Block</string>
+    <string name="unblock">Unblock</string>
+    <string name="block_sender">Block sender</string>
+    <string name="block_title">Block %1$s?</string>
+    <string name="block_text">You won\'t be notified of their messages any more; they go to Blocked messages, where you can still read them. With SpamWall connected, its rules block them too.</string>
+    <string name="blocked_done">Blocked</string>
+    <string name="block_failed">Couldn\'t block. Set Messages as the default SMS app or connect SpamWall.</string>
+    <string name="delete_conversation">Delete conversation</string>
+    <string name="delete_conversation_title">Delete this conversation?</string>
+    <string name="delete_conversation_text">Its text messages go to the recycle bin for 30 days. Pictures are deleted right away.</string>
+    <string name="delete_message">Delete message</string>
+    <string name="empty_conversations">No conversations yet</string>
+    <string name="empty_conversations_info">Messages you send and receive show up here.</string>
+    <string name="empty_not_default">Messages isn\'t your SMS app yet</string>
+    <string name="empty_not_default_info">Set it as the default SMS app to read, send and check your messages for scams.</string>
+    <string name="empty_archived">Nothing archived</string>
+    <string name="empty_archived_info">Long-press a conversation and choose Archive to put it here.</string>
+    <string name="empty_search">Nothing found</string>
+    <string name="empty_search_info">Try a name, a number or a word from a message.</string>
+
+    <!-- Setup -->
+    <string name="setup_default_title">Set Messages as your SMS app</string>
+    <string name="setup_default_text">Only the default SMS app can receive, send and check messages for scams.</string>
+    <string name="setup_default_action">Set as default</string>
+    <string name="setup_permissions_title">Allow contacts and phone</string>
+    <string name="setup_permissions_text">For names and photos of your contacts, your SIMs, and notifications.</string>
+    <string name="setup_permissions_action">Allow</string>
+    <string name="setup_notifications_title">Turn on notifications</string>
+    <string name="setup_notifications_text">Otherwise you won\'t hear about new messages.</string>
+    <string name="setup_notifications_action">Open settings</string>
+
+    <!-- Conversation -->
+    <string name="add_contact">Add to contacts</string>
+    <string name="type_message">Text message</string>
+    <string name="send">Send</string>
+    <string name="attach">Attach</string>
+    <string name="attach_media">Picture or video</string>
+    <string name="attach_file">File</string>
+    <string name="sms_counter">%1$d left · %2$d SMS</string>
+    <string name="cannot_reply">You can\'t reply to this sender.</string>
+    <string name="not_default_note">Set Messages as the default SMS app to reply.</string>
+    <string name="status_sending">Sending…</string>
+    <string name="status_sent">Sent</string>
+    <string name="status_delivered">Delivered</string>
+    <string name="status_failed">Not sent</string>
+    <string name="status_scheduled">Scheduled for %1$s</string>
+    <string name="schedule_title">Send later</string>
+    <string name="schedule_hour">In 1 hour</string>
+    <string name="schedule_tomorrow">Tomorrow at 9:00</string>
+    <string name="schedule_pick">Pick date and time</string>
+    <string name="mms_waiting">Picture message waiting to download</string>
+    <string name="mms_download">Download</string>
+    <string name="attachment_picture">Picture</string>
+    <string name="attachment_file">Attachment</string>
+    <string name="copy_text">Copy text</string>
+    <string name="copy_code_value">Copy %1$s</string>
+    <string name="read_aloud">Read aloud</string>
+    <string name="report">Report</string>
+    <string name="report_scam">Report scam</string>
+    <string name="details_from">From: %1$s</string>
+    <string name="details_to">To: %1$s</string>
+    <string name="details_time">Time: %1$s</string>
+    <string name="details_type">Type: %1$s</string>
+    <string name="details_sim">SIM: %1$s</string>
+    <string name="sender_business">Registered business</string>
+    <string name="sender_promotional">Registered business · offers</string>
+    <string name="sender_government">Government</string>
+    <string name="sender_short_code">Short code</string>
+    <string name="sender_foreign">Number from another country</string>
+    <string name="sender_name">Sender name, not verified</string>
+    <string name="sender_unknown">Not in your contacts</string>
+
+    <!-- New chat -->
+    <string name="new_chat">New conversation</string>
+    <string name="send_to">Send to</string>
+    <string name="to_hint">Name or number</string>
+    <string name="send_to_number">Send to %1$s</string>
+    <string name="start_group">Start group</string>
+    <string name="contacts_not_allowed">Allow contacts in Settings to pick from them. You can always type a number.</string>
+
+    <!-- Scam warnings -->
+    <string name="warning_danger">Likely scam</string>
+    <string name="warning_caution">Be careful</string>
+    <string name="warning_danger_short">⚠ Likely scam</string>
+    <string name="warning_caution_short">⚠ Be careful</string>
+    <string name="warning_danger_advice">Don\'t open its links, call its numbers or share any code. Banks and the government never ask for these by SMS.</string>
+    <string name="reason_app_download">The link downloads an app (%1$s). Apps from links can read your messages and empty your bank account.</string>
+    <string name="reason_ip_address">The link goes to a bare number (%1$s) instead of a website name. Real businesses don\'t do that.</string>
+    <string name="reason_lookalike">The address uses letters from another alphabet that look like normal ones: %1$s</string>
+    <string name="reason_fake_brand">The address uses the name %1$s but isn\'t a website of %2$s.</string>
+    <string name="reason_hidden_address">The address hides where it goes: it really opens %1$s.</string>
+    <string name="reason_known_scam">This website is on the scam list \"%1$s\".</string>
+    <string name="reason_brand_mismatch">The message is about %1$s, but its link doesn\'t go to a website of %2$s.</string>
+    <string name="reason_short_link">A link shortener (%1$s) hides where the link really goes.</string>
+    <string name="reason_risky_ending">The address ends in %1$s, a cheap ending scams use a lot.</string>
+    <string name="reason_bait_words">The address contains \"%1$s\" to look official.</string>
+    <string name="reason_free_hosting">The page is on %1$s, where anyone can put up a page for free.</string>
+    <string name="reason_chat_invite">The link opens a WhatsApp or Telegram chat with a stranger, the usual next step of job and investment scams.</string>
+    <string name="reason_payment_link">The link starts a UPI payment. You never need to pay or enter your PIN to receive money.</string>
+    <string name="reason_call_number">It asks you to call %1$s. Call the number on the company\'s official website or your bill instead.</string>
+    <string name="reason_personal_number">Sent from an ordinary mobile number, not a registered business.</string>
+    <string name="reason_foreign_number">Sent from a number in another country (%1$s).</string>
+    <string name="reason_unverified_name">Sent under the name %1$s, which isn\'t a registered Indian business sender.</string>
+    <string name="theme_account_threat">It threatens to block your account, card or SIM, or asks to update KYC, PAN or Aadhaar. Banks don\'t do that by SMS link.</string>
+    <string name="theme_disconnection">It threatens to cut your electricity or connection tonight. Electricity companies don\'t send such messages from mobile numbers.</string>
+    <string name="theme_prize">It says you won a prize, lottery or reward.</string>
+    <string name="theme_parcel">It says a parcel is held, or asks for a fee or an address update.</string>
+    <string name="theme_job">It offers easy part-time work or daily earnings.</string>
+    <string name="theme_investment">It promises guaranteed or very high returns.</string>
+    <string name="theme_loan">It offers an instant or pre-approved loan.</string>
+    <string name="theme_authority">It claims police, CBI, customs or TRAI action against you. There is no such thing as a \"digital arrest\".</string>
+    <string name="theme_pay_to_receive">It asks for your UPI PIN or a QR scan to receive money. A PIN or a scan is only ever needed to pay.</string>
+    <string name="theme_otp_request">It asks you to share a code (OTP). Never share one with anyone.</string>
+    <string name="theme_refund">It says a refund is waiting for you.</string>
+    <string name="theme_remote_app">It asks you to install an app, or one like AnyDesk that lets someone else control your phone.</string>
+    <string name="theme_urgency">It rushes you (\"urgent\", \"within 24 hours\") so you don\'t stop to think.</string>
+
+    <!-- Link sheet -->
+    <string name="link_title">Open this link?</string>
+    <string name="link_goes_to">Goes to</string>
+    <string name="link_dangerous">This link looks dangerous</string>
+    <string name="link_careful">Be careful with this link</string>
+    <string name="link_official">Official website of %1$s</string>
+    <string name="link_nothing_found">Messages found nothing wrong with this link, but it can\'t be sure. Only open links you expected.</string>
+    <string name="link_open">Open in browser</string>
+    <string name="link_open_anyway">Open anyway</string>
+    <string name="link_copy">Copy link</string>
+    <string name="link_check_online">Check on VirusTotal</string>
+    <string name="link_check_online_info">Opens VirusTotal in your browser with this link, which shares the link with VirusTotal. The scam site itself isn\'t opened.</string>
+    <string name="link_trust">Trust %1$s</string>
+    <string name="link_confirm_title">Open a dangerous link?</string>
+    <string name="link_confirm_text">Scam pages copy real ones to steal passwords, card numbers and codes. Never type those into a page opened from a message.</string>
+
+    <!-- Report -->
+    <string name="report_title">Report this message</string>
+    <string name="report_info">Reporting helps block the sender for everyone. Lost money? Call 1930 at once.</string>
+    <string name="report_chakshu">Report fraud on Sanchar Saathi (Chakshu)</string>
+    <string name="report_1909">Report spam to TRAI by SMS (1909)</string>
+    <string name="report_1930">Call cyber fraud helpline 1930</string>
+    <string name="report_cybercrime">Report at cybercrime.gov.in</string>
+
+    <!-- Notifications -->
+    <string name="channel_messages">Messages</string>
+    <string name="channel_messages_info">New messages</string>
+    <string name="channel_silenced">Silenced messages</string>
+    <string name="channel_silenced_info">Messages SpamWall silenced: shown without sound</string>
+    <string name="channel_failed">Messages not sent</string>
+    <string name="notification_new_message">New message</string>
+    <string name="notification_code_hidden">New code: unlock to see it</string>
+    <string name="notification_silenced">Silenced by SpamWall</string>
+    <string name="notification_not_sent">Message not sent</string>
+    <string name="notification_not_sent_to">To %1$s. Tap to try again.</string>
+    <string name="reply">Reply</string>
+
+    <!-- Settings -->
+    <string name="settings_setup">Setup</string>
+    <string name="settings_safety">Scam protection</string>
+    <string name="settings_conversations">Conversations</string>
+    <string name="settings_sending">Sending</string>
+    <string name="settings_storage">Storage and backup</string>
+    <string name="settings_about">About</string>
+    <string name="setting_scam_warnings">Scam warnings</string>
+    <string name="setting_scam_warnings_info">Checks every message and its links on the phone, without opening them, and marks risky ones in red</string>
+    <string name="trusted_sites">Trusted websites</string>
+    <string name="trusted_sites_info">Links to these websites never get a warning. Add a site only if you\'re sure it\'s the real one.</string>
+    <string name="blocked_words">Blocked words</string>
+    <string name="blocked_words_info">Messages containing one of these words or phrases go straight to Blocked messages, without a notification.</string>
+    <string name="spamwall">SpamWall</string>
+    <string name="spamwall_connected">Connected: its rules block senders, and its scam website lists check links</string>
+    <string name="spamwall_not_connected">Installed but not connected. Tap to connect.</string>
+    <string name="spamwall_missing">Not installed. Tap to download SpamWall for number series, sender rules and scam website lists.</string>
+    <string name="setting_separate_promotions">Keep offers separate</string>
+    <string name="setting_separate_promotions_info">Messages from promotional senders (names ending in -P) stay in Offers instead of All</string>
+    <string name="setting_delete_codes">Delete old codes</string>
+    <string name="setting_delete_codes_info">One-time codes (OTP) are deleted a day after they arrive</string>
+    <string name="setting_large_text">Large text</string>
+    <string name="setting_large_text_info">Bigger letters in messages and lists</string>
+    <string name="setting_notifications">Notifications</string>
+    <string name="setting_notifications_info">Sound, vibration and lock screen, in Android\'s settings</string>
+    <string name="setting_delivery_reports">Delivery reports</string>
+    <string name="setting_delivery_reports_info">Shows \"Delivered\" once the other phone got your SMS</string>
+    <string name="setting_group">Messages to several people</string>
+    <string name="group_mms">As a group (MMS)</string>
+    <string name="group_mms_info">Everyone gets one message and sees the replies. Needs mobile data.</string>
+    <string name="group_separate">As separate SMS</string>
+    <string name="group_separate_info">Each person gets their own SMS and replies to you alone.</string>
+    <string name="setting_auto_download">Download pictures automatically</string>
+    <string name="setting_auto_download_info">Picture messages (MMS) download as they arrive, using mobile data</string>
+    <string name="backup">Back up messages</string>
+    <string name="backup_info">Saves the text of all SMS to a file you choose</string>
+    <string name="backup_done">Saved %1$d messages</string>
+    <string name="backup_failed">Couldn\'t save the backup</string>
+    <string name="restore">Restore from a backup</string>
+    <string name="restore_info">Adds messages from a backup file; ones already here are skipped</string>
+    <string name="restore_done">Added %1$d messages</string>
+    <string name="restore_failed">That file isn\'t a Messages backup</string>
+    <string name="about_version">Messages %1$s</string>
+    <string name="about_info">Free and open source (GPL-3.0). No ads, no tracking, no internet. Tap for the source code.</string>
+
+    <!-- Recycle bin and blocked -->
+    <string name="bin_info">Deleted text messages stay here for 30 days.</string>
+    <string name="blocked_info">Messages from blocked senders and with blocked words. They\'re kept for 30 days.</string>
+    <string name="empty_bin">The recycle bin is empty</string>
+    <string name="empty_bin_info">Deleted text messages stay here for 30 days.</string>
+    <string name="empty_blocked">No blocked messages</string>
+    <string name="empty_blocked_info">Messages from blocked senders show up here instead of your conversations.</string>
+    <string name="empty_all">Empty</string>
+    <string name="empty_all_title">Delete all for good?</string>
+    <string name="empty_all_text">These messages can\'t be brought back afterwards.</string>
+    <string name="restore_message">Put back</string>
+    <string name="delete_forever">Delete for good</string>
+    <string name="held_blocked_number">Blocked number</string>
+    <string name="held_blocked_word">Blocked word \"%1$s\"</string>
+    <string name="held_spamwall">SpamWall</string>
+    <string name="add_site">Trust a website</string>
+    <string name="add_site_hint">example.co.in</string>
+    <string name="add_word">Block a word</string>
+    <string name="add_word_hint">lottery</string>
+
+    <plurals name="people_count">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d people</item>
+    </plurals>
+    <plurals name="warning_more">
+        <item quantity="one">+%1$d more reason · tap to see</item>
+        <item quantity="other">+%1$d more reasons · tap to see</item>
+    </plurals>
+    <plurals name="messages_count">
+        <item quantity="one">%1$d message</item>
+        <item quantity="other">%1$d messages</item>
+    </plurals>
+    <plurals name="sites_count">
+        <item quantity="one">%1$d website</item>
+        <item quantity="other">%1$d websites</item>
+    </plurals>
+    <plurals name="words_count">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+</resources>
